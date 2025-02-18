@@ -5,11 +5,11 @@ import { cn } from '@/lib/utils'
 import { Check, Copy } from 'lucide-react'
 import { Event } from 'nostr-tools'
 import { useState } from 'react'
-import RepostDescription from './RepostDescription'
+import { useTranslation } from 'react-i18next'
+import { FormattedTimestamp } from '../FormattedTimestamp'
 import UserAvatar from '../UserAvatar'
 import Username from '../Username'
-import { FormattedTimestamp } from '../FormattedTimestamp'
-import { useTranslation } from 'react-i18next'
+import RepostDescription from './RepostDescription'
 
 export default function UnknownNoteCard({
   event,
@@ -44,7 +44,7 @@ export default function UnknownNoteCard({
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap-2 items-center text-muted-foreground font-medium mt-2">
+        <div className="flex flex-col gap-2 items-center text-muted-foreground font-medium my-4">
           <div>{t('Cannot handle event of kind k', { k: event.kind })}</div>
           <Button
             onClick={(e) => {
@@ -53,7 +53,7 @@ export default function UnknownNoteCard({
               setIsCopied(true)
               setTimeout(() => setIsCopied(false), 2000)
             }}
-            variant="ghost"
+            variant="outline"
           >
             {isCopied ? <Check /> : <Copy />} Copy event ID
           </Button>
